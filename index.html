@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>99retro: open projects for old consoles</title>
+<meta name="description" content="99retro makes open-source software and hardware add-ons for old game consoles: the Nintendo 64, the GameCube, the Dreamcast and the Game Gear.">
+<style>
+:root{color-scheme:dark light;--ink:#f6f6f1;--mute:#b9bfd0;--bg:#161a3a;--card:rgba(10,12,22,.6);--line:#f6f6f1;--link:#ffd84a}
+@media(prefers-color-scheme:light){:root{--ink:#14162a;--mute:#454a63;--bg:#f3f1ea;--card:#fff;--line:#14162a;--link:#383880}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+h1,h2{font-family:"SF Mono","Fira Mono","Roboto Mono",Menlo,Consolas,monospace;line-height:1.2;margin:0}
+h1{font-size:2.2rem}
+h2{font-size:1.15rem}
+.lead{color:var(--mute);max-width:60ch;margin:8px 0 28px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));list-style:none;margin:0;padding:0}
+.grid li{border:3px solid var(--line);border-radius:4px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.grid small{color:var(--mute);font-size:.8rem;font-family:"SF Mono","Fira Mono","Roboto Mono",Menlo,Consolas,monospace}
+.grid p{margin:0;flex:1}
+a{color:var(--link)}
+footer{margin-top:36px;color:var(--mute);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>99retro</h1>
+<p class="lead">Open projects for old consoles: menus for flash cartridges and disc emulators, and a Wi-Fi add-on for the Nintendo 64. Free software, made to run on the real hardware.</p>
+<ul class="grid">
+  <li><small>Nintendo 64</small><h2>SC64 Link</h2>
+    <p>A small Wi-Fi board for the SummerCart64: RetroAchievements on a real console, the cartridge managed from a phone, online play against emulators and saves kept in your Google Drive.</p>
+    <span><a href="https://99retro.github.io/sc64-link/">Site</a> · <a href="https://github.com/99retro/sc64-link">Source</a> · <a href="https://99retro.github.io/sc64-link/privacy.html">Privacy</a></span></li>
+  <li><small>GameCube</small><h2>Cube Menu</h2>
+    <p>A game menu for the GameCube: a 3D shelf of cases, gameplay clips, themes and a launch scene. Games start through Swiss.</p>
+    <span><a href="https://github.com/99retro/cubemenu">Source</a></span></li>
+  <li><small>Dreamcast</small><h2>Cast Menu</h2>
+    <p>A game menu for GDEMU on the Sega Dreamcast: coverflow, covers, gameplay clips, synopses, a launch animation and themes.</p>
+    <span><a href="https://github.com/99retro/castmenu">Source</a></span></li>
+  <li><small>Game Gear</small><h2>Gear Menu</h2>
+    <p>A game menu for Game Gear flash cartridges (EverDrive GG, Flash Gear): covers, game information, Game Genie cheats, themes and saves.</p>
+    <span><a href="https://github.com/99retro/gearmenu">Source</a></span></li>
+</ul>
+<footer>
+<p>Everything here is open source, on <a href="https://github.com/99retro">github.com/99retro</a>. 99retro is not affiliated with Nintendo, Sega or any of the hardware projects these programs run on.</p>
+</footer>
+</main>
+</body>
+</html>
