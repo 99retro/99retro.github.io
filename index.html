@@ -1,50 +1,184 @@
 <!doctype html>
+<!-- The 99retro page. One static file. It wears the look of the SC64 Link project page
+     (99retro.github.io/sc64-link), which is the look of the menu on the console: a framed
+     screen, list rows, an action bar whose actions wear the controller's buttons. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>99retro: open projects for old consoles</title>
 <meta name="description" content="99retro makes open-source software and hardware add-ons for old game consoles: the Nintendo 64, the GameCube, the Dreamcast and the Game Gear.">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:dark light;--ink:#f6f6f1;--mute:#b9bfd0;--bg:#161a3a;--card:rgba(10,12,22,.6);--line:#f6f6f1;--link:#ffd84a}
-@media(prefers-color-scheme:light){:root{--ink:#14162a;--mute:#454a63;--bg:#f3f1ea;--card:#fff;--line:#14162a;--link:#383880}}
+:root{
+  --green:#3fa144;--blue:#383880;--yellow:#f1ab00;--red:#c40027;
+  --mono:"SF Mono","SFMono-Regular","Fira Mono","Roboto Mono","Cascadia Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+/* Dark is the default, and the TV in the hero stays dark in both themes: it is a TV. */
+:root,.tv{
+  color-scheme:dark;
+  --ink:#f6f6f1;--mute:#b9bfd0;--glass:rgba(10,12,22,.76);--tab:rgba(10,12,22,.6);--tabon:rgba(246,246,241,.26);--tabink:#f6f6f1;
+  --hl:rgba(246,246,241,.26);--field:rgba(0,0,0,.45);--dir:#ffd84a;--focus:#f1ab00;--flag:rgba(241,171,0,.2);
+  --base:#161a3a;--blob:.62;
+  --ol:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 2px 0 #000;
+}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){
+  color-scheme:light;
+  --ink:#15172b;--mute:#565b76;--glass:rgba(255,255,255,.88);--tab:rgba(255,255,255,.6);--tabon:#15172b;--tabink:#fff;
+  --hl:rgba(56,56,128,.16);--field:#fff;--dir:#8a5c00;--focus:#383880;--flag:rgba(241,171,0,.24);
+  --base:#d9dbe6;--blob:.34;--ol:none;--ring:#15172b;
+}}
+:root[data-theme=light]{
+  color-scheme:light;
+  --ink:#15172b;--mute:#565b76;--glass:rgba(255,255,255,.88);--tab:rgba(255,255,255,.6);--tabon:#15172b;--tabink:#fff;
+  --hl:rgba(56,56,128,.16);--field:#fff;--dir:#8a5c00;--focus:#383880;--flag:rgba(241,171,0,.24);
+  --base:#d9dbe6;--blob:.34;--ol:none;--ring:#15172b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
-h1,h2{font-family:"SF Mono","Fira Mono","Roboto Mono",Menlo,Consolas,monospace;line-height:1.2;margin:0}
-h1{font-size:2.2rem}
-h2{font-size:1.15rem}
-.lead{color:var(--mute);max-width:60ch;margin:8px 0 28px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));list-style:none;margin:0;padding:0}
-.grid li{border:3px solid var(--line);border-radius:4px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.grid small{color:var(--mute);font-size:.8rem;font-family:"SF Mono","Fira Mono","Roboto Mono",Menlo,Consolas,monospace}
-.grid p{margin:0;flex:1}
-a{color:var(--link)}
-footer{margin-top:36px;color:var(--mute);font-size:.92rem}
+html{background:var(--base);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:700 15px/1.35 var(--mono)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--dir)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Behind the screen: the logo's four colours out of focus, as on the device. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:var(--blob);background:
+  radial-gradient(70vmax 70vmax at -8% -12%,var(--green),transparent 62%),
+  radial-gradient(64vmax 64vmax at 108% 22%,var(--blue),transparent 62%),
+  radial-gradient(60vmax 60vmax at 22% 112%,var(--red),transparent 62%),
+  radial-gradient(56vmax 56vmax at 100% 116%,var(--yellow),transparent 62%)}
+
+.screen{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:8px;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+main{display:flex;flex-direction:column;gap:inherit}
+.ol{text-shadow:var(--ol)}
+p{font:400 1rem/1.55 var(--sans);margin:0;max-width:68ch}
+p+p{margin-top:.7em}
+code,pre{font:400 .9em/1.5 var(--mono)}
+p code,small code{background:var(--field);border-radius:2px;padding:1px 5px;overflow-wrap:anywhere}
+pre{margin:8px 0 0;padding:9px 11px;background:var(--field);border:2px solid var(--ink);border-radius:3px;overflow-x:auto;font-size:13.5px}
+
+.top{display:flex;align-items:center;gap:10px;padding:2px 2px 0}
+.top svg{height:48px;width:auto;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:17px}
+.who span{display:block;font-size:12px;color:var(--mute)}
+.tool{background:var(--tab);border:2px solid var(--ink);border-radius:3px;padding:7px 10px;font-size:12px;min-width:44px;min-height:36px}
+
+.tabs{display:flex;gap:4px}
+.tabs a{flex:1 1 auto;min-width:0;text-align:center;text-decoration:none;background:var(--tab);border:3px solid var(--ink);border-radius:3px;padding:8px 2px;font-size:13px}
+.tabs a:hover,.tabs a:focus-visible{background:var(--tabon);color:var(--tabink)}
+
+
+.panel{border:3px solid var(--ink);border-radius:3px;background:var(--glass);scroll-margin-top:8px;min-width:0}
+.pad{padding:14px 12px}
+h2,h3{margin:0;padding:9px 12px;border-bottom:3px solid var(--ink)}
+h2{font-size:19px;background:var(--tabon);color:var(--tabink)}
+h3{font-size:15px;background:var(--hl);border-top:3px solid var(--ink)}
+.flag{border-bottom:3px solid var(--ink);padding:9px 12px;background:var(--flag);max-width:none;font-size:.92rem}
+.flag.mid{border-top:3px solid var(--ink)}
+.flag.end{border-bottom:0}
+.gap{margin-top:14px}
+.rule{border-top:3px solid var(--ink)}
+
+
+/* Lists: the file browser's rows. Name on the left, a value in brackets on the right. */
+.list{list-style:none;margin:0;padding:4px 0}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:9px 12px;text-decoration:none}
+.row .v{margin-left:auto;color:var(--mute);font-size:13px;text-align:right;overflow-wrap:anywhere}
+.row small,.row pre{flex:0 0 100%;min-width:0}
+.row small{padding-right:max(0px,100% - 68ch)}
+a.row:hover,a.row:focus-visible{background:var(--hl);outline-offset:-3px}
+
+.steps{list-style:none;margin:0;padding:4px 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:2px 12px;padding:9px 12px}
+.steps li::before{content:counter(s);grid-row:1/span 3;align-self:start;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:3px;background:var(--field)}
+.steps li>*{grid-column:2;min-width:0}
+.steps small{display:block;font:400 .92rem/1.5 var(--sans);color:var(--mute);max-width:68ch}
+
+
+/* Actions wear the controller's buttons, as the menu's bottom bar does. */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--tab);border:2px solid var(--ink);border-radius:3px;padding:6px 11px 6px 7px;font-size:13.5px;text-decoration:none;color:var(--ink);min-height:38px}
+.btn:hover{background:var(--hl)}
+button.btn{font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.btn i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;text-shadow:none;border:2px solid rgba(0,0,0,.35)}
+.btn .a{background:#3d57c9}.btn .b{background:#2f7d34}.btn .c{background:var(--yellow);color:#231a00}
+.bar{border:3px solid var(--ink);border-radius:3px;background:var(--glass);padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;position:sticky;bottom:max(8px,env(safe-area-inset-bottom));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+@media(min-width:700px){
+  body{font-size:16px}
+  .screen{gap:10px;padding:14px 16px}
+  .top svg{height:60px}.who b{font-size:20px}.who span{font-size:13px}
+  .tabs a{padding:10px 4px;font-size:16px}
+  .pad{padding:18px 16px}
+  h2,h3,.row,.steps li,.flag,.strip{padding-left:16px;padding-right:16px}
+  h2{font-size:22px}h3{font-size:16px}
+}
+@media(min-width:940px){
+  /* Wide screens: name, value, description side by side, like a table. */
+  .list .row{display:grid;grid-template-columns:12em 17em 1fr}
+  .list .row .v{margin:0;text-align:left}
+  .list .row small,.list .row pre{grid-column:3;padding-right:0;margin-top:0}
+  .list .row pre{margin-top:6px}
+  footer .list .row{grid-template-columns:17em 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+.row small{display:block;font:400 .86rem/1.45 var(--sans);color:var(--mute);margin-top:2px}
+.row small a+a{margin-left:12px}
 </style>
 </head>
 <body>
+<div class="screen" id="top">
+
+<header class="top">
+  <div class="who ol"><b>99retro</b><span>Open projects for old consoles</span></div>
+  <button class="tool" id="theme" type="button" hidden></button>
+</header>
+
 <main>
-<h1>99retro</h1>
-<p class="lead">Open projects for old consoles: menus for flash cartridges and disc emulators, and a Wi-Fi add-on for the Nintendo 64. Free software, made to run on the real hardware.</p>
-<ul class="grid">
-  <li><small>Nintendo 64</small><h2>SC64 Link</h2>
-    <p>A small Wi-Fi board for the SummerCart64: RetroAchievements on a real console, the cartridge managed from a phone, online play against emulators and saves kept in your Google Drive.</p>
-    <span><a href="https://99retro.github.io/sc64-link/">Site</a> · <a href="https://github.com/99retro/sc64-link">Source</a> · <a href="https://99retro.github.io/sc64-link/privacy.html">Privacy</a></span></li>
-  <li><small>GameCube</small><h2>Cube Menu</h2>
-    <p>A game menu for the GameCube: a 3D shelf of cases, gameplay clips, themes and a launch scene. Games start through Swiss.</p>
-    <span><a href="https://github.com/99retro/cubemenu">Source</a></span></li>
-  <li><small>Dreamcast</small><h2>Cast Menu</h2>
-    <p>A game menu for GDEMU on the Sega Dreamcast: coverflow, covers, gameplay clips, synopses, a launch animation and themes.</p>
-    <span><a href="https://github.com/99retro/castmenu">Source</a></span></li>
-  <li><small>Game Gear</small><h2>Gear Menu</h2>
-    <p>A game menu for Game Gear flash cartridges (EverDrive GG, Flash Gear): covers, game information, Game Genie cheats, themes and saves.</p>
-    <span><a href="https://github.com/99retro/gearmenu">Source</a></span></li>
-</ul>
-<footer>
-<p>Everything here is open source, on <a href="https://github.com/99retro">github.com/99retro</a>. 99retro is not affiliated with Nintendo, Sega or any of the hardware projects these programs run on.</p>
-</footer>
+<section class="panel">
+  <h2 class="ol">Projects</h2>
+  <p class="flag">Menus for flash cartridges and disc emulators, and a Wi-Fi add-on for the Nintendo 64. Free software, made to run on the real hardware.</p>
+  <ul class="list">
+    <li class="row"><b>SC64 Link</b><span class="v">[Nintendo 64]</span>
+      <small>A small Wi-Fi board for the SummerCart64: RetroAchievements on a real console, online play against another console or an emulator, the cartridge managed from a phone and saves kept in your Google Drive.<br>
+      <a href="https://99retro.github.io/sc64-link/">Site</a><a href="https://github.com/99retro/sc64-link">Source</a><a href="https://99retro.github.io/sc64-link/account.html">My Link</a><a href="https://99retro.github.io/sc64-link/privacy.html">Privacy</a></small></li>
+    <li class="row"><b>Cube Menu</b><span class="v">[GameCube]</span>
+      <small>A game menu for the GameCube: a 3D shelf of cases, gameplay clips, themes and a launch scene. Games start through Swiss.<br>
+      <a href="https://github.com/99retro/cubemenu">Source</a></small></li>
+    <li class="row"><b>Cast Menu</b><span class="v">[Dreamcast]</span>
+      <small>A game menu for GDEMU on the Sega Dreamcast: coverflow, covers, gameplay clips, synopses, a launch animation and themes.<br>
+      <a href="https://github.com/99retro/castmenu">Source</a></small></li>
+    <li class="row"><b>Gear Menu</b><span class="v">[Game Gear]</span>
+      <small>A game menu for Game Gear flash cartridges (EverDrive GG, Flash Gear): covers, game information, Game Genie cheats, themes and saves.<br>
+      <a href="https://github.com/99retro/gearmenu">Source</a></small></li>
+  </ul>
+  <p class="flag mid end">Everything here is open source. 99retro is not affiliated with Nintendo, Sega or any of the hardware projects these programs run on.</p>
+</section>
 </main>
+
+<nav class="bar" aria-label="Actions">
+  <a class="btn ol" href="https://github.com/99retro"><i class="a" aria-hidden="true">A</i>GitHub</a>
+  <a class="btn ol" href="https://99retro.github.io/sc64-link/"><i class="c" aria-hidden="true">C</i>SC64 Link</a>
+</nav>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme"),light=matchMedia("(prefers-color-scheme: light)");
+  function now(){return root.dataset.theme||(light.matches?"light":"dark")}
+  function label(){var to=now()==="light"?"dark":"light";btn.textContent=to==="dark"?"Dark":"Light";btn.setAttribute("aria-label","Switch to the "+to+" theme")}
+  btn.onclick=function(){var t=now()==="light"?"dark":"light";root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}label()};
+  light.addEventListener("change",label);
+  label();btn.hidden=false;
+})();
+</script>
 </body>
 </html>
